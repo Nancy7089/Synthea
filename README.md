@@ -1,7 +1,5 @@
 ![Synthea](https://mark.sylphx.com/api/v1/mark/hero.svg?text=Synthea&desc=Autonomous+Multi-Agent+Research+Assistant&theme=ocean&layout=left)
 
-# SYNTHEA : Multi-Agent Research Assistant
-
 ## Overview
 
 Synthea is a fully autonomous AI system designed to act as a Multi-Agent Research Assistant. Instead of relying on a single AI to answer questions from memory, Synthea deploys a team of specialized, intelligent agents that collaborate to produce professional research reports on any given topic.
@@ -104,7 +102,6 @@ The pipeline consists of four specialized agents/chains working in a continuous 
 #### 6. The Output
 
 * **Final Delivery:** Both the Writer Chain and Critic Chain converge to produce a polished, comprehensive **Final output**.
-  
 
 ## Tech Stack
 
