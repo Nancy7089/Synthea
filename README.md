@@ -1,4 +1,4 @@
-![Synthea](https://mark.sylphx.com/api/v1/mark/hero.svg?text=Synthea&desc=Autonomous+Multi-Agent+Research+Assistant&theme=ocean&layout=left)
+<!-- ![Synthea](https://mark.sylphx.com/api/v1/mark/hero.svg?text=Synthea&desc=Autonomous+Multi-Agent+Research+Assistant&theme=ocean&layout=left) -->
 
 ## Overview
 
