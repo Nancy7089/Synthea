@@ -1,8 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
-// Adjust these two paths to wherever the shadcn CLI placed the components
-// (e.g. './components/ui/GhostFibers'). If it created a folder, import the .jsx inside it.
-import GhostFibers from './components/GhostFibers'
 import TechText from './components/TechText'
 import './App.css'
 
@@ -135,10 +132,6 @@ export default function App() {
 
   return (
     <>
-      <div className="bg" aria-hidden>
-        <GhostFibers lineColor="#1a1233" glowColor="#7C5CFF" speed={0.18} />
-      </div>
-
       <main className={`shell ${idle ? 'is-idle' : 'is-active'}`}>
         <header className="head">
           <div className="fold badge-wrap"><div>
