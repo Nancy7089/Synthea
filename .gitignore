@@ -56,3 +56,6 @@ pnpm-debug.log*
 .npm/
 .eslintcache
 
+# Local Planning & Notes
+NEXT_FLOW.md
+
