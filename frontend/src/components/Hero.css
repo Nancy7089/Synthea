@@ -1,0 +1,287 @@
+.hero {
+  position: relative;
+  width: 100%;
+  background-color: var(--color-cream);
+  overflow: hidden;
+}
+
+/* Fills the remaining viewport height across any desktop aspect ratio while keeping exact Figma flow at 1536x737. */
+.hero__stage {
+  position: relative;
+  width: 100%;
+  min-height: calc(100svh - var(--header-height));
+  display: flex;
+  align-items: center;
+}
+
+/*
+ * Exact Figma artwork layer (#1:1998): 1521 x 730 in a 1536px canvas (right offset -36px = -2.34375%).
+ * Anchored right + bottom so the pixel-art building stays grounded on tall desktops and scales fluidly.
+ * `container-type: inline-size` keeps the rooftop SYNTHEA text sized accurately to its box at any width.
+ */
+.hero__artwork {
+  position: absolute;
+  right: -2.34375%; /* (1521 + 51 - 1536) / 1536 */
+  bottom: max(-6.4%, -4.5vw);
+  width: min(99.0234375%, calc(100svh * 1.98));
+  aspect-ratio: 1521 / 730;
+  container-type: inline-size;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+/* When the viewport is close to the Figma 1536x737 ratio or wider, keep clouds flush beneath the header. */
+@media (min-aspect-ratio: 19/10) and (min-width: 961px) {
+  .hero__artwork {
+    bottom: auto;
+    top: -0.65vw; /* ~-10px at 1536px */
+    width: 99.0234375%;
+  }
+}
+
+.hero__bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right bottom;
+  image-rendering: pixelated;
+}
+
+/* Rooftop sign patch covering original illustration text (#13:400 & #23:401). */
+.hero__sign {
+  position: absolute;
+  left: 69.2308%; /* 1053 / 1521 */
+  top: 16.0274%; /* 117 / 730 */
+  width: 8.81%; /* 134 / 1521 */
+  height: 4.6575%; /* 34 / 730 */
+  background-color: var(--color-sign-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__sign-text {
+  color: var(--color-sign-text);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1.05cqi; /* ~16px when artwork is 1521px wide */
+  line-height: 1;
+  letter-spacing: 0.0787em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Pixel-art robot sprite overlaid on the elevator shaft (#55:631). */
+.hero__robot {
+  position: absolute;
+  left: 58.3826%; /* 888 / 1521 */
+  top: 51.9658%; /* 379.35 / 730 */
+  width: 5.9829%; /* 91 / 1521 */
+  height: 12.3288%; /* 90 / 730 */
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+/* Left copy column aligned with header logo via --gutter-x across every desktop width. */
+.hero__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: clamp(28px, 3.2vw, 64px) var(--gutter-x) clamp(32px, 3.8vw, 72px);
+}
+
+.hero__column {
+  max-width: min(44vw, 780px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(16px, 1.5625vw, 32px);
+}
+
+.hero__headline {
+  margin: 0;
+  max-width: min(39vw, 740px);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(46px, 6.25vw, 128px);
+  line-height: 0.7904; /* 75.88 / 96 */
+  letter-spacing: -0.0228em;
+}
+
+.hero__headline:focus {
+  outline: none;
+}
+
+.hero__description {
+  margin: 0;
+  max-width: clamp(320px, 28.91vw, 560px);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(15px, 1.2044vw, 23px);
+  line-height: 1.6; /* 29.6 / 18.5 */
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(12px, 1.0417vw, 22px);
+  padding-top: clamp(2px, 0.26vw, 6px);
+}
+
+/* Primary button (#13:61): 162 x 48 at 1536px, #101A2C, two 6 x 6 #88A3CB corner squares. */
+.hero__btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: clamp(148px, 10.55vw, 200px);
+  height: clamp(44px, 3.125vw, 58px);
+  padding: 0 clamp(18px, 1.432vw, 28px);
+  background-color: var(--color-ink);
+  color: var(--color-white);
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(13.5px, 0.944vw, 17px);
+  line-height: 1.55;
+  white-space: nowrap;
+  border: none;
+  border-radius: 0;
+  transition: transform 0.14s ease, opacity 0.14s ease;
+}
+
+.hero__btn-primary:hover {
+  opacity: 0.93;
+}
+
+.hero__btn-primary:active {
+  transform: translateY(1px);
+}
+
+.hero__btn-corner {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-accent-blue);
+  pointer-events: none;
+}
+
+.hero__btn-corner--tl {
+  top: -3px;
+  left: -3px;
+}
+
+.hero__btn-corner--br {
+  right: -3px;
+  bottom: -3px;
+}
+
+/* Secondary button (#13:66): 214 x 48 at 1536px, #CBD9E6, inset 1px border, JetBrains Mono 13.5px. */
+.hero__btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: clamp(188px, 13.93vw, 260px);
+  height: clamp(44px, 3.125vw, 58px);
+  padding: 0 clamp(16px, 1.302vw, 26px);
+  background-color: var(--color-button-tint);
+  color: var(--color-button-ink);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: clamp(12px, 0.879vw, 16px);
+  line-height: 1.33;
+  white-space: nowrap;
+  border: none;
+  border-radius: 0;
+  box-shadow: inset 0 0 0 1px var(--color-border-button);
+  transition: background-color 0.14s ease, transform 0.14s ease;
+}
+
+.hero__btn-secondary:hover {
+  background-color: #bfd0df;
+}
+
+.hero__btn-secondary:active {
+  transform: translateY(1px);
+}
+
+/* Guard short desktop/laptop viewports so headline, copy, and CTAs stay cleanly above the fold. */
+@media (min-width: 961px) and (max-height: 680px) {
+  .hero__content {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .hero__headline {
+    font-size: clamp(44px, min(6.25vw, 11.5vh), 96px);
+  }
+
+  .hero__column {
+    gap: clamp(12px, 2.2vh, 24px);
+  }
+}
+
+/* Responsive stacking for tablets and mobile */
+@media (max-width: 960px) {
+  .hero__stage {
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__content {
+    padding: clamp(36px, 6vw, 56px) clamp(20px, 6vw, 48px) 24px;
+  }
+
+  .hero__column {
+    max-width: 560px;
+    gap: clamp(18px, 3vw, 24px);
+  }
+
+  .hero__headline {
+    max-width: 520px;
+    font-size: clamp(46px, 10.5vw, 76px);
+  }
+
+  .hero__description {
+    max-width: 480px;
+    font-size: clamp(15.5px, 2.4vw, 18.5px);
+  }
+
+  /* Shift the wide artwork left so the right-side pixel building fills mobile viewports cleanly. */
+  .hero__artwork {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    top: auto;
+    width: 195%;
+    margin-left: -98%;
+    margin-top: 8px;
+    aspect-ratio: 1521 / 730;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 240px;
+  }
+
+  .hero__btn-primary,
+  .hero__btn-secondary {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+  }
+
+  .hero__artwork {
+    width: 230%;
+    margin-left: -130%;
+  }
+}

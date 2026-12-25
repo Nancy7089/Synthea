@@ -1,0 +1,80 @@
+:root {
+  --color-cream: #f7f4ec;
+  --color-ink: #101a2c;
+  --color-body: #39332b;
+  --color-accent-blue: #88a3cb;
+  --color-button-tint: #cbd9e6;
+  --color-button-ink: #1a1612;
+  --color-sign-navy: #212a4b;
+  --color-sign-text: #f7f1d4;
+  --color-white: #ffffff;
+  --color-border-subtle: rgba(29, 25, 21, 0.14);
+  --color-border-button: rgba(29, 25, 21, 0.26);
+
+  --font-brand: 'Poiret One', sans-serif;
+  --font-display: 'Abhaya Libre', Georgia, serif;
+  --font-sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --header-height: clamp(56px, 4.167vw, 76px);
+  --gutter-x: clamp(20px, 9.375vw, 240px);
+  --nav-gutter-x: clamp(20px, 3.75vw, 64px);
+  --nav-gap: clamp(14px, 1.65vw, 28px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+a {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1000;
+  padding: 10px 14px;
+  background-color: var(--color-ink);
+  color: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.15s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
