@@ -1,5 +1,5 @@
 export const FEATURES = {
-  howItWorks: false,
+  howItWorks: true,
   newResearch: false,
   archive: false,
   docs: false,
