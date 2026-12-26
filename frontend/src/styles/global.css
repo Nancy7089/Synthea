@@ -1,8 +1,16 @@
 :root {
   --color-cream: #f7f4ec;
+  --color-bg-section: #f8f5ee;
+  --color-story-page: #f6f4ed;
   --color-ink: #101a2c;
   --color-body: #39332b;
+  --color-text-primary: #3a1c1e;
+  --color-text-secondary: #41302e;
+  --color-surface-panel: #ccdae7;
+  --color-action-primary: #1f284a;
   --color-accent-blue: #88a3cb;
+  --color-accent-web: #8aa4cc;
+  --color-accent-highlight: #f7f1d2;
   --color-button-tint: #cbd9e6;
   --color-button-ink: #1a1612;
   --color-sign-navy: #212a4b;
