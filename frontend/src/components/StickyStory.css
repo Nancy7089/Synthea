@@ -1,0 +1,282 @@
+/* Sticky Story section preserving the attached animation styles verbatim, scoped cleanly. */
+.sticky-story {
+  --page: #f6f4ed;
+  --ink: #212a4b;
+  position: relative;
+  height: 1000vh;
+  background: var(--page);
+  border-top: 1px solid var(--color-surface-panel);
+  scroll-margin-top: var(--header-height);
+  isolation: isolate;
+}
+
+.sticky-story__stage {
+  position: sticky;
+  top: var(--header-height);
+  height: calc(100svh - var(--header-height));
+  display: grid;
+  grid-template-columns: 40% 60%;
+  overflow: hidden;
+  background: var(--page);
+}
+
+/* Pixel sky (clouds & birds) scoped strictly behind the sticky story stage */
+.sticky-story__sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #f6f4ed;
+}
+
+.sticky-story__sky svg {
+  position: absolute;
+  shape-rendering: crispEdges;
+  animation: synthea-story-drift linear infinite;
+}
+
+.sticky-story__sky .wing {
+  animation: synthea-story-wing 0.7s steps(1) infinite;
+}
+
+.sticky-story__sky .wing.b {
+  animation-delay: -0.35s;
+}
+
+.sticky-story__copy {
+  position: relative;
+  z-index: 1;
+}
+
+/* Exact Figma step copy typography & chip design with smooth fade/slide transition */
+.sticky-story__article {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(18px, 1.667vw, 28px);
+  padding: 0 clamp(16px, 1.5vw, 24px) 0 var(--gutter-x);
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sticky-story__article.on {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.sticky-story__label {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: clamp(11px, 0.833vw, 13px);
+  line-height: 1.333; /* 16 / 12 */
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sticky-story__heading {
+  margin: 0;
+  max-width: min(444px, 100%);
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(30px, 2.778vw, 48px); /* 40px at 1440px */
+  line-height: 1.2; /* 48 / 40 */
+  letter-spacing: -0.005em;
+}
+
+.sticky-story__body {
+  margin: 0;
+  max-width: min(444px, 100%);
+  color: var(--color-text-secondary);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(15px, 1.18vw, 19px); /* 17px at 1440px */
+  line-height: 1.412; /* 24 / 17 */
+}
+
+.sticky-story__chip {
+  display: inline-flex;
+  align-items: center;
+  padding: clamp(6px, 0.556vw, 9px) clamp(12px, 1.111vw, 18px);
+  background-color: var(--color-surface-panel);
+  color: var(--color-action-primary);
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: clamp(12px, 0.903vw, 14px); /* 13px at 1440px */
+  line-height: 1.23; /* 16 / 13 */
+  white-space: nowrap;
+}
+
+/* Attached SVG art canvas */
+.sticky-story__art {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: block;
+  shape-rendering: crispEdges;
+}
+
+.sticky-story__art text {
+  font-family: 'JetBrains Mono', monospace;
+  text-anchor: middle;
+}
+
+/* Exact ambient animations from attached component */
+.sticky-story .bob {
+  animation: synthea-story-bob 1.4s steps(1) infinite;
+}
+
+.sticky-story .type {
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: synthea-story-type 1.6s steps(6) infinite;
+}
+
+.sticky-story .blink {
+  animation: synthea-story-blink 1s steps(1) infinite;
+}
+
+.sticky-story .run {
+  fill: none;
+  stroke-dasharray: 8 8;
+  animation: synthea-story-run 0.8s steps(8) infinite;
+}
+
+.sticky-story .float {
+  animation: synthea-story-float 2.4s steps(8) infinite;
+}
+
+.sticky-story .wave {
+  animation: synthea-story-wave 1.8s steps(1) infinite;
+}
+
+.sticky-story .soft {
+  opacity: 0.3;
+  stroke-dasharray: 3 57;
+  animation: synthea-story-soft 5s linear infinite;
+}
+
+@keyframes synthea-story-bob {
+  50% {
+    transform: translateY(2px);
+  }
+}
+
+@keyframes synthea-story-type {
+  0% {
+    transform: scaleX(0.15);
+  }
+  70%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes synthea-story-blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes synthea-story-run {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+@keyframes synthea-story-float {
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes synthea-story-wave {
+  0% {
+    opacity: 0;
+  }
+  33% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0;
+  }
+}
+
+@keyframes synthea-story-drift {
+  from {
+    left: -16%;
+  }
+  to {
+    left: 104%;
+  }
+}
+
+@keyframes synthea-story-wing {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes synthea-story-soft {
+  to {
+    stroke-dashoffset: -60;
+  }
+}
+
+@media (max-width: 900px) {
+  .sticky-story__article {
+    padding: 0 24px 0 clamp(20px, 5vw, 48px);
+  }
+}
+
+@media (max-width: 767px) {
+  .sticky-story__stage {
+    grid-template-columns: 1fr;
+    grid-template-rows: 58% 42%;
+  }
+
+  .sticky-story__art {
+    order: -1;
+  }
+
+  .sticky-story__article {
+    justify-content: flex-start;
+    padding: 20px clamp(20px, 6vw, 32px) 16px;
+    gap: 12px;
+  }
+
+  .sticky-story__heading {
+    font-size: clamp(26px, 6.8vw, 34px);
+    line-height: 1.15;
+  }
+
+  .sticky-story__body {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticky-story__art *,
+  .sticky-story__sky * {
+    animation: none !important;
+  }
+
+  .sticky-story__article {
+    transition: opacity 0.2s ease;
+    transform: none;
+  }
+}
