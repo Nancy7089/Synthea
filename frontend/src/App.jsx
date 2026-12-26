@@ -1,5 +1,8 @@
+import CtaBand from './components/CtaBand'
 import Header from './components/Header'
 import Hero from './components/Hero'
+import SampleReport from './components/SampleReport'
+import StickyStory from './components/StickyStory'
 
 export default function App() {
   return (
@@ -10,6 +13,9 @@ export default function App() {
       <Header />
       <main>
         <Hero />
+        <StickyStory />
+        <SampleReport />
+        <CtaBand />
       </main>
     </>
   )
